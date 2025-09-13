@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <base target="_top">
+    <style>
+      body { font-family: Arial; text-align: center; padding: 20px; }
+      input, textarea, button { font-size: 16px; padding: 10px; margin: 10px; width: 80%; max-width: 400px; }
+      #msg { margin-top: 20px; color: green; white-space: pre-wrap; }
+    </style>
+    <script>
+      const email = '<?= email ?>';
+
+      function enviarNome() 
+      {
+        const nome       = document.getElementById('nome').value.trim();
+        const chave      = document.getElementById('chave').value.trim();
+        const observacao = document.getElementById('observacao').value.trim();
+
+        if (!nome) 
+        {
+          alert('Por favor, digite seu nome.');
+          return;
+        }
+
+        document.getElementById('msg').innerText = "Salvando...";
+        google.script.run
+          .withSuccessHandler(function(resposta) { document.getElementById('msg').innerText = resposta; })
+          .withFailureHandler(function(err)      { document.getElementById('msg').innerText = "Erro ao salvar: " + err.message; })
+          .salvarMembro(email, nome, chave, observacao);
+      }
+    </script>
+  </head>
+  <body>
+    <h2>Informe seus dados</h2>
+    <input type="text" id="nome"  placeholder="Seu nome completo" required><br>
+    <input type="text" id="chave" placeholder="Número da chave (opcional)"><br>
+    <textarea id="observacao"     placeholder="Observação (opcional)"></textarea><br>
+    <button onclick="enviarNome()">Enviar</button>
+    <div id="msg"></div>
+  </body>
+</html>
